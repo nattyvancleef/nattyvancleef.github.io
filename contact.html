@@ -1,33 +1,29 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
   <title>Contact - nattyvancleef</title>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300&display=swap');
-
     body {
       margin: 0;
-      font-family: 'Helvetica Neue', Arial, sans-serif;
-      font-weight: 300;
+      font-family: Arial, Helvetica, sans-serif;
       background: #f7f6f4;
       color: #1a1a1a;
-      overflow-x: hidden;
     }
 
-    /* NAV */
     nav {
       position: fixed;
-      top: clamp(15px, 3vw, 20px);
-      right: clamp(15px, 3vw, 20px);
+      top: 20px;
+      right: 20px;
       z-index: 10;
     }
 
     nav ul {
       display: flex;
-      gap: clamp(12px, 3vw, 30px);
+      gap: 25px;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -36,39 +32,36 @@
     nav a {
       color: #1a1a1a;
       text-decoration: none;
-      font-size: clamp(18px, 5vw, 48px);
+      font-size: 30px;
       font-weight: 300;
-      opacity: 0.9;
-      transition: opacity 0.25s ease;
     }
 
-    nav a:hover {
+    nav a:hover,
+    .link:hover {
       opacity: 0.5;
     }
 
-    /* NVC */
     .return-arrow {
       position: fixed;
-      top: clamp(15px, 3vw, 20px);
-      left: clamp(15px, 3vw, 20px);
+      top: 20px;
+      left: 20px;
       color: #1a1a1a;
       text-decoration: none;
-      font-size: clamp(14px, 4vw, 32px);
+      font-size: 14px;
       letter-spacing: 2px;
       opacity: 0.6;
       z-index: 10;
     }
 
-    /* CONTENT */
     section {
-      padding: clamp(100px, 12vw, 140px) 20px;
       max-width: 700px;
       margin: auto;
+      padding: 120px 20px;
       text-align: center;
     }
 
     h2 {
-      font-size: clamp(20px, 4vw, 28px);
+      font-size: 28px;
       font-weight: 300;
       letter-spacing: 1px;
     }
@@ -76,72 +69,83 @@
     p {
       color: rgba(0,0,0,0.6);
       margin: 15px 0;
-      font-size: clamp(14px, 3.5vw, 16px);
+      font-size: 16px;
       line-height: 1.5;
     }
 
-    a.link {
-      color: #000;
+    .link {
+      color: black;
       text-decoration: none;
-      opacity: 0.9;
-      transition: opacity 0.25s ease;
     }
 
-    a.link:hover {
-      opacity: 0.5;
-    }
+    @media (max-width: 599px) {
+      nav {
+        top: 15px;
+        right: 15px;
+      }
 
-    /* DESKTOP ONLY */
-    @media (min-width: 600px) {
+      nav ul {
+        gap: 12px;
+      }
+
       nav a {
-        font-size: 30px;
+        font-size: 18px;
       }
 
       .return-arrow {
+        top: 15px;
+        left: 15px;
+      }
+
+      section {
+        padding: 100px 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      p {
         font-size: 14px;
       }
     }
-
   </style>
 </head>
 
 <body>
 
-<a href="index.html" class="return-arrow">NVC</a>
+  <a href="index.html" class="return-arrow">NVC</a>
 
-<nav>
-  <ul>
-    <li><a href="photos.html">Photos</a></li>
-    <li><a href="videos.html">Videos</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-</nav>
+  <nav>
+    <ul>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="videos.html">Videos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
 
-<section>
-  <h2>CONTACT</h2>
-  <p>Open to work, collaborations, or just a conversation.</p>
+  <section>
+    <h2>CONTACT</h2>
 
-  <p>Email:<br>
-    <a class="link" href="mailto:charliesangster@icloud.com">
-      charliesangster@icloud.com
-    </a>
-  </p>
+    <p>Open to work, collaborations, or just a conversation.</p>
 
-  <p>Instagram:<br>
-    <a class="link" href="https://instagram.com/charliesngster" target="_blank">
-      @charliesngster
-    </a><br>
-    <a class="link" href="https://instagram.com/nattyvancleef" target="_blank">
-      @nattyvancleef
-    </a>
-  </p>
+    <p>
+      Email:<br>
+      <a class="link" href="mailto:charliesangster@icloud.com">charliesangster@icloud.com</a>
+    </p>
 
-  <p>YouTube:<br>
-    <a class="link" href="https://www.youtube.com/channel/UC-NGnhA2zS9ltsa8-iLM-dA" target="_blank">
-      nattyvancleef
-    </a>
-  </p>
-</section>
+    <p>
+      Instagram:<br>
+      <a class="link" href="https://instagram.com/charliesngster" target="_blank">@charliesngster</a><br>
+      <a class="link" href="https://instagram.com/nattyvancleef" target="_blank">@nattyvancleef</a>
+    </p>
+
+    <p>
+      YouTube:<br>
+      <a class="link" href="https://www.youtube.com/channel/UC-NGnhA2zS9ltsa8-iLM-dA" target="_blank">nattyvancleef</a>
+    </p>
+  </section>
 
 </body>
 </html>
+```
