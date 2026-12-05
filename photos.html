@@ -1,181 +1,194 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photos - nattyvancleef</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Photos - nattyvancleef</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f6f4;
+      overflow-x: hidden;
+    }
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300&display=swap');
+    nav {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+    }
 
-body {
-  margin:0;
-  font-family:"Helvetica Neue", Arial, sans-serif;
-  background:#f7f6f4;
-  overflow-x:hidden;
-}
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
 
-/* NAV */
-nav {
-  position: fixed;
-  top: clamp(15px, 3vw, 20px);
-  right: clamp(15px, 3vw, 20px);
-  z-index: 10;
-}
+    nav a {
+      color: black;
+      text-decoration: none;
+      font-size: 30px;
+      font-weight: 300;
+    }
 
-nav ul {
-  display:flex;
-  gap: clamp(12px, 3vw, 30px);
-  list-style:none;
-  margin:0;
-  padding:0;
-}
+    nav a:hover {
+      filter: blur(1px);
+    }
 
-nav a {
-  text-decoration:none;
-  color:#000;
-  font-size: clamp(18px, 5vw, 48px);
-  font-weight:300;
-  transition: filter 0.3s;
-}
+    .nvc {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: black;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 2px;
+      opacity: 0.6;
+      z-index: 10;
+    }
 
-nav a:hover {
-  filter: blur(1px);
-}
+    .gallery {
+      padding: 100px 30px 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
 
-/* NVC */
-.nvc {
-  position:fixed;
-  top: clamp(15px, 3vw, 20px);
-  left: clamp(15px, 3vw, 20px);
-  text-decoration:none;
-  color:#000;
-  font-size: clamp(14px, 4vw, 32px);
-  letter-spacing:2px;
-  z-index:10;
-  opacity:0.6;
-}
+    .gallery img {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+    }
 
-/* GRID */
-.gallery {
-  padding: clamp(90px, 12vw, 120px) clamp(15px, 5vw, 40px);
-  display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(clamp(130px, 30vw, 200px), 1fr));
-  gap: clamp(10px, 2vw, 20px);
-}
+    .gallery img:hover {
+      transform: scale(1.02);
+    }
 
-.gallery img,
-.card img {
-  width:100%;
-  cursor:pointer;
-  transition:0.3s;
-}
+    #viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      cursor: pointer;
+    }
 
-.gallery img:hover,
-.card img:hover {
-  transform:scale(1.02);
-}
+    #viewer img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      cursor: default;
+    }
 
-.card {
-  width:100%;
-}
+    @media (max-width: 599px) {
+      nav {
+        top: 15px;
+        right: 15px;
+      }
 
-/* VIEWER */
-#viewer {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.9);
-  display:none;
-  align-items:center;
-  justify-content:center;
-}
+      nav ul {
+        gap: 12px;
+      }
 
-#viewer img {
-  max-width:90%;
-  max-height:90%;
-}
+      nav a {
+        font-size: 18px;
+      }
 
-/* DESKTOP ONLY (matches index page) */
-@media (min-width: 600px) {
-  nav a {
-    font-size: 30px;
-  }
+      .nvc {
+        top: 15px;
+        left: 15px;
+      }
 
-  .nvc {
-    font-size: 14px;
-  }
-}
-
-</style>
+      .gallery {
+        padding: 75px 15px 20px;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<a href="index.html" class="nvc">NVC</a>
+  <a href="index.html" class="nvc">NVC</a>
 
-<nav>
-  <ul>
-    <li><a href="photos.html">Photos</a></li>
-    <li><a href="videos.html">Videos</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-</nav>
+  <nav>
+    <ul>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="videos.html">Videos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
 
-<div class="gallery">
-  <img src="IMG_4222.JPG" />
-  <img src="P1000170.JPG" />
-  <img src="DSCF2287.JPEG" />
-  <img src="DSCF5912.JPEG" />
+  <div class="gallery">
+    <img src="IMG_4222.JPG">
+    <img src="P1000170.JPG">
+    <img src="DSCF2287.JPEG">
+    <img src="DSCF5912.JPEG">
+    <img src="DSCF7323.JPEG">
+    <img src="DSCF7358.JPEG">
+    <img src="DSCF7478.JPEG">
+    <img src="DSCF7770.JPEG">
+    <img src="DSCF7772.JPEG">
+    <img src="DSCF7896.JPEG">
+    <img src="DSCF7960.JPEG">
+    <img src="DSCF8338.JPEG">
+    <img src="DSCF8395.jpg">
+    <img src="DSCF8746.JPEG">
+    <img src="DSCF8777.JPEG">
+    <img src="DSCF8792.JPEG">
+    <img src="DSCF8815.JPEG">
+    <img src="DSCF8852.JPEG">
+    <img src="DSCF9364.JPEG">
+    <img src="DSCF9494.JPEG">
+    <img src="DSCF9962.JPEG">
+    <img src="IMG_0234.JPG">
+    <img src="IMG_0240.JPEG">
+    <img src="IMG_0747.JPEG">
+    <img src="IMG_1374.JPEG">
+    <img src="IMG_1569.JPEG">
+    <img src="IMG_1696.jpg">
+    <img src="IMG_1966.jpg">
+    <img src="IMG_2026.JPEG">
+    <img src="IMG_2078.jpg">
+    <img src="IMG_2277 2.jpg">
+    <img src="IMG_2277.jpg">
+    <img src="IMG_2536.JPEG">
+    <img src="IMG_2621.JPEG">
+    <img src="IMG_2675.JPG">
+    <img src="IMG_2724.JPG">
+    <img src="IMG_4057.jpg">
+    <img src="IMG_6539.jpg">
+  </div>
 
-  <div class="card"><img src="DSCF7323.JPEG"></div>
-  <div class="card"><img src="DSCF7358.JPEG"></div>
-  <div class="card"><img src="DSCF7478.JPEG"></div>
-  <div class="card"><img src="DSCF7770.JPEG"></div>
-  <div class="card"><img src="DSCF7772.JPEG"></div>
-  <div class="card"><img src="DSCF7896.JPEG"></div>
-  <div class="card"><img src="DSCF7960.JPEG"></div>
-  <div class="card"><img src="DSCF8338.JPEG"></div>
-  <div class="card"><img src="DSCF8395.jpg"></div>
-  <div class="card"><img src="DSCF8746.JPEG"></div>
-  <div class="card"><img src="DSCF8777.JPEG"></div>
-  <div class="card"><img src="DSCF8792.JPEG"></div>
-  <div class="card"><img src="DSCF8815.JPEG"></div>
-  <div class="card"><img src="DSCF8852.JPEG"></div>
-  <div class="card"><img src="DSCF9364.JPEG"></div>
-  <div class="card"><img src="DSCF9494.JPEG"></div>
-  <div class="card"><img src="DSCF9962.JPEG"></div>
-  <div class="card"><img src="IMG_0234.JPG"></div>
-  <div class="card"><img src="IMG_0240.JPEG"></div>
-  <div class="card"><img src="IMG_0747.JPEG"></div>
-  <div class="card"><img src="IMG_1374.JPEG"></div>
-  <div class="card"><img src="IMG_1569.JPEG"></div>
-  <div class="card"><img src="IMG_1696.jpg"></div>
-  <div class="card"><img src="IMG_1966.jpg"></div>
-  <div class="card"><img src="IMG_2026.JPEG"></div>
-  <div class="card"><img src="IMG_2078.jpg"></div>
-  <div class="card"><img src="IMG_2277 2.jpg"></div>
-  <div class="card"><img src="IMG_2277.jpg"></div>
-  <div class="card"><img src="IMG_2536.JPEG"></div>
-  <div class="card"><img src="IMG_2621.JPEG"></div>
-  <div class="card"><img src="IMG_2675.JPG"></div>
-  <div class="card"><img src="IMG_2724.JPG"></div>
-  <div class="card"><img src="IMG_4057.jpg"></div>
-  <div class="card"><img src="IMG_6539.jpg"></div>
-</div>
+  <div id="viewer">
+    <img src="">
+  </div>
 
-<div id="viewer" onclick="this.style.display='none'">
-  <img src="">
-</div>
+  <script>
+    const viewer = document.getElementById("viewer");
+    const viewerImage = viewer.querySelector("img");
 
-<script>
-document.querySelectorAll('.gallery img, .card img').forEach(img => {
-  img.onclick = () => {
-    document.querySelector('#viewer img').src = img.src;
-    document.getElementById('viewer').style.display='flex';
-  };
-});
-</script>
+    document.querySelectorAll(".gallery img").forEach(img => {
+      img.addEventListener("click", () => {
+        viewerImage.src = img.src;
+        viewer.style.display = "flex";
+      });
+    });
+
+    viewer.addEventListener("click", () => {
+      viewer.style.display = "none";
+      viewerImage.src = "";
+    });
+  </script>
 
 </body>
 </html>
+```
