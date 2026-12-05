@@ -1,156 +1,133 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
   <title>nattyvancleef</title>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300&display=swap');
-
     body {
       margin: 0;
-      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       background: #f7f6f4;
-      color: #1a1a1a;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    /* NAV */
     nav {
-      position: fixed;
-      top: clamp(15px, 3vw, 20px);
-      right: clamp(15px, 3vw, 20px);
-      z-index: 10;
+      position: absolute;
+      top: 20px;
+      right: 20px;
     }
 
     nav ul {
       display: flex;
-      gap: clamp(12px, 3vw, 30px);
+      gap: 25px;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
     nav a {
-      color: #fff;
+      color: white;
       text-decoration: none;
+      font-size: 30px;
       font-weight: 300;
-      font-size: clamp(18px, 5vw, 48px);
-      transition: filter 0.3s;
     }
 
     nav a:hover {
       filter: blur(1px);
     }
 
-    /* NVC */
     .return-arrow {
-      position: fixed;
-      top: clamp(15px, 3vw, 20px);
-      left: clamp(15px, 3vw, 20px);
-      color: #fff;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: white;
       text-decoration: none;
-      font-size: clamp(14px, 4vw, 32px);
+      font-size: 14px;
       letter-spacing: 2px;
-      z-index: 10;
       opacity: 0.6;
     }
 
-    /* HERO VIDEO */
-    .hero-background {
+    video {
       position: fixed;
-      inset: 0;
-      z-index: -2;
-    }
-
-    .hero-background video {
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      z-index: -2;
     }
 
-    .hero-overlay {
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.25);
+      background: rgba(0, 0, 0, 0.25);
       z-index: -1;
     }
 
-    /* HERO */
     .hero {
-      position: relative;
-      min-height: 100vh;
+      height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 0 20px;
-      z-index: 1;
     }
 
     h1 {
+      color: white;
       font-size: clamp(2.2rem, 8vw, 4rem);
-      max-width: 900px;
       font-weight: 300;
-      line-height: 1.2;
-      color: #fff;
-      margin: 0;
       letter-spacing: 1px;
+      margin: 0;
     }
 
-    /* DESKTOP ONLY ADJUSTMENTS */
-    @media (min-width: 600px) {
+    @media (max-width: 599px) {
+      nav {
+        top: 15px;
+        right: 15px;
+      }
+
+      nav ul {
+        gap: 12px;
+      }
+
       nav a {
-        font-size: 30px; /* smaller nav */
+        font-size: 18px;
       }
 
       .return-arrow {
-        font-size: 14px; /* smaller NVC */
+        top: 15px;
+        left: 15px;
       }
     }
-
   </style>
 </head>
 
 <body>
 
-<a href="index.html" class="return-arrow">NVC</a>
+  <a href="index.html" class="return-arrow">NVC</a>
 
-<nav>
-  <ul>
-    <li><a href="photos.html">Photos</a></li>
-    <li><a href="videos.html">Videos</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-</nav>
+  <nav>
+    <ul>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="videos.html">Videos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
 
-<div class="hero-background">
-  <video autoplay muted loop playsinline webkit-playsinline preload="auto">
-    <source src="ambshighschoolinvert.2.mp4" type="video/mp4" />
+  <video autoplay muted loop playsinline>
+    <source src="ambshighschoolinvert.2.mp4" type="video/mp4">
   </video>
-</div>
 
-<div class="hero-overlay"></div>
+  <div class="overlay"></div>
 
-<section class="hero">
-  <h1>nattyvancleef</h1>
-</section>
-
-<!-- MOBILE AUTOPLAY FIX -->
-<script>
-  const video = document.querySelector('.hero-background video');
-
-  if (video) {
-    video.muted = true;
-    video.setAttribute('muted', '');
-    video.play().catch(() => {
-      document.addEventListener('touchstart', () => {
-        video.play();
-      }, { once: true });
-    });
-  }
-</script>
+  <section class="hero">
+    <h1>nattyvancleef</h1>
+  </section>
 
 </body>
 </html>
+```
