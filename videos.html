@@ -1,101 +1,92 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
   <title>Videos - nattyvancleef</title>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300&display=swap');
-
     body {
       margin: 0;
-      font-family: 'Helvetica Neue', Arial, sans-serif;
-      background: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      background: black;
       overflow-x: hidden;
     }
 
-    /* NAV */
     nav {
       position: fixed;
-      top: clamp(15px, 3vw, 20px);
-      right: clamp(15px, 3vw, 20px);
+      top: 20px;
+      right: 20px;
       z-index: 10;
     }
 
     nav ul {
       display: flex;
-      gap: clamp(12px, 3vw, 30px);
+      gap: 25px;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
     nav a {
-      color: #fff;
+      color: white;
       text-decoration: none;
-      font-size: clamp(18px, 5vw, 48px);
+      font-size: 30px;
       font-weight: 300;
-      transition: filter 0.3s;
     }
 
     nav a:hover {
       filter: blur(1px);
     }
 
-    /* NVC */
     .return-arrow {
       position: fixed;
-      top: clamp(15px, 3vw, 20px);
-      left: clamp(15px, 3vw, 20px);
-      color: #fff;
+      top: 20px;
+      left: 20px;
+      color: white;
       text-decoration: none;
-      font-size: clamp(14px, 4vw, 32px);
+      font-size: 14px;
       letter-spacing: 2px;
-      z-index: 10;
       opacity: 0.6;
+      z-index: 10;
     }
 
-    /* BACKGROUND */
-    .hero-background {
+    .background {
       position: fixed;
       inset: 0;
       z-index: -2;
     }
 
-    .hero-background video {
+    .background video {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .hero-overlay {
+    .overlay {
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.25);
       z-index: -1;
     }
 
-    /* CONTENT */
     .content {
       position: relative;
       height: 200vh;
     }
 
-    /* WINDOWS */
     .window {
       position: absolute;
-      width: clamp(160px, 38vw, 260px);
-      background: #000;
-      border: 1px solid rgba(255,255,255,0.1);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      width: 260px;
+      background: black;
       cursor: pointer;
-      z-index: 5;
-      transition: transform 0.4s ease, left 0.4s ease, top 0.4s ease;
+      z-index: 1;
     }
 
-    .window:hover {
-      transform: scale(1.03);
+    .window video {
+      width: 100%;
+      display: block;
     }
 
     .window.focused {
@@ -103,180 +94,125 @@
       transform: scale(1.4);
     }
 
-    .video-box video {
-      width: 100%;
-      display: block;
-    }
+    @media (max-width: 599px) {
+      nav {
+        top: 15px;
+        right: 15px;
+      }
 
-    /* DESKTOP ONLY (matches other pages) */
-    @media (min-width: 600px) {
+      nav ul {
+        gap: 12px;
+      }
+
       nav a {
-        font-size: 30px;
+        font-size: 18px;
       }
 
       .return-arrow {
-        font-size: 14px;
+        top: 15px;
+        left: 15px;
+      }
+
+      .window {
+        width: 38vw;
       }
     }
-
   </style>
 </head>
 
 <body>
 
-<a href="index.html" class="return-arrow">NVC</a>
+  <a href="index.html" class="return-arrow">NVC</a>
 
-<nav>
-  <ul>
-    <li><a href="photos.html">Photos</a></li>
-    <li><a href="videos.html">Videos</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-</nav>
+  <nav>
+    <ul>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="videos.html">Videos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
 
-<div class="hero-background">
-  <video autoplay muted loop playsinline>
-    <source src="waterbabiesnvc.mp4" type="video/mp4">
-  </video>
-</div>
+  <div class="background">
+    <video autoplay muted loop playsinline>
+      <source src="waterbabiesnvc.mp4" type="video/mp4">
+    </video>
+  </div>
 
-<div class="hero-overlay"></div>
+  <div class="overlay"></div>
 
-<div class="content" id="content"></div>
+  <div class="content" id="content"></div>
 
-<script>
-const videos = [
-  "daily commute.mp4",
-  "fishdicks.mp4",
-  "bts.mp4",
-  "Startedstealing.mp4",
-  "metal test copy.mp4",
-  "Maceos copy.mp4",
-  "dogdogbigone_1.mp4",
-  "vid_4osc333.mp4",
-  "mercades.mp4",
-  "Olympus.mp4",
-  "golf54.mp4",
-  "A&E.mp4",
-  "karatemountainboy.mp4"
-];
+  <script>
+    const videos = [
+      "daily commute.mp4",
+      "fishdicks.mp4",
+      "bts.mp4",
+      "Startedstealing.mp4",
+      "metal test copy.mp4",
+      "Maceos copy.mp4",
+      "dogdogbigone_1.mp4",
+      "vid_4osc333.mp4",
+      "mercades.mp4",
+      "Olympus.mp4",
+      "golf54.mp4",
+      "A&E.mp4",
+      "karatemountainboy.mp4"
+    ];
 
-const content = document.getElementById("content");
-const windows = [];
-const placed = [];
+    const content = document.getElementById("content");
+    const windows = [];
 
-const winW = () => Math.min(Math.max(window.innerWidth * 0.38, 160), 260);
-const winH = () => winW() * 0.7;
+    videos.forEach(src => {
+      const win = document.createElement("div");
+      win.className = "window";
 
-/* CHECK OVERLAP */
-function isOverlapping(x, y) {
-  return placed.some(p => {
-    return !(
-      x + winW()*0.8 < p.x ||
-      x > p.x + winW()*0.8 ||
-      y + winH()*0.8 < p.y ||
-      y > p.y + winH()*0.8
-    );
-  });
-}
-
-/* RANDOM POSITION */
-function getRandomPosition() {
-  let x, y, attempts = 0;
-
-  do {
-    x = Math.random() * (window.innerWidth - winW() - 40) + 20;
-    y = Math.random() * (window.innerHeight * 1.5) + 100;
-    attempts++;
-  } while (isOverlapping(x, y) && attempts < 40);
-
-  placed.push({ x, y });
-  return { x, y };
-}
-
-/* CREATE WINDOWS */
-videos.forEach((src) => {
-  const win = document.createElement("div");
-  win.className = "window";
-
-  const { x, y } = getRandomPosition();
-
-  win.dataset.x = x;
-  win.dataset.y = y;
-
-  win.style.left = x + "px";
-  win.style.top = y + "px";
-
-  win.innerHTML = `
-    <div class="video-box">
-      <video muted autoplay loop playsinline>
-        <source src="${src}" type="video/mp4">
-      </video>
-    </div>
-  `;
-
-  win.addEventListener("click", (e) => {
-    e.stopPropagation();
-    focusWindow(win);
-  });
-
-  windows.push(win);
-  content.appendChild(win);
-});
-
-/* FOCUS */
-function focusWindow(target) {
-  const centerX = window.innerWidth / 2 - winW() / 2;
-  const centerY = window.innerHeight / 2 - winH() / 2;
-
-  windows.forEach(win => {
-    const video = win.querySelector("video");
-    win.classList.remove("focused");
-
-    if (win === target) {
-      win.style.left = centerX + "px";
-      win.style.top = centerY + "px";
-      win.classList.add("focused");
-
-      video.muted = false;
-      video.play();
-    } else {
+      const video = document.createElement("video");
+      video.src = src;
+      video.autoplay = true;
       video.muted = true;
-    }
-  });
-}
+      video.loop = true;
+      video.playsInline = true;
 
-/* RESET */
-document.body.addEventListener("click", () => {
-  windows.forEach(win => {
-    const video = win.querySelector("video");
+      win.appendChild(video);
 
-    win.classList.remove("focused");
-    win.style.left = win.dataset.x + "px";
-    win.style.top = win.dataset.y + "px";
+      const x = Math.random() * (window.innerWidth - win.offsetWidth);
+      const y = Math.random() * (window.innerHeight * 1.5) + 100;
 
-    video.muted = true;
-  });
-});
-</script>
+      win.style.left = x + "px";
+      win.style.top = y + "px";
 
-<!-- MOBILE AUTOPLAY FIX (background video) -->
-<script>
-  const bgVideo = document.querySelector('.hero-background video');
+      win.dataset.x = x;
+      win.dataset.y = y;
 
-  if (bgVideo) {
-    bgVideo.muted = true;
-    bgVideo.setAttribute('muted', '');
+      win.addEventListener("click", e => {
+        e.stopPropagation();
 
-    const tryPlay = () => {
-      bgVideo.play().catch(() => {});
-    };
+        windows.forEach(other => {
+          const otherVideo = other.querySelector("video");
 
-    tryPlay();
+          other.classList.remove("focused");
+          otherVideo.muted = true;
+        });
 
-    document.addEventListener('touchstart', tryPlay, { once: true });
-  }
-</script>
+        win.classList.add("focused");
+        video.muted = false;
+        video.play();
+      });
+
+      windows.push(win);
+      content.appendChild(win);
+    });
+
+    document.body.addEventListener("click", () => {
+      windows.forEach(win => {
+        win.classList.remove("focused");
+        win.style.left = win.dataset.x + "px";
+        win.style.top = win.dataset.y + "px";
+        win.querySelector("video").muted = true;
+      });
+    });
+  </script>
 
 </body>
 </html>
+```
